@@ -4,6 +4,23 @@
 
 Drop-and-Pick enables a 6-DoF robot arm (**Fairino FR3** + **DH-Robotics AG-145** 4-bar parallel gripper) to localize and physically pick arbitrary language-specified objects from a **single pure-RGB image** captured by an external Eye-to-Hand camera with **unknown position, unknown orientation, unknown focal length, and no depth sensor**.
 
+<p align="center">
+  <img src="media/demo_multi_angle_picking.gif" alt="Drop-and-Pick Multi-Angle Uncalibrated Single-RGB Picking Demo" width="680"/>
+</p>
+<p align="center">
+  <em>100% Pure-RGB Uncalibrated Single-Shot Picking across diverse unknown viewpoints &amp; focal lengths (NVIDIA Isaac Sim 5.1, Fairino FR3 + DH AG-145).</em>
+</p>
+
+### Per-Angle Demo Clips
+| Viewpoint | Target | Clip |
+|---|---|---|
+| Angle 1: Front-Left Wide (`-55°`, `18mm`) | `red_cube` | [pick_angle_01_red_cube.gif](media/pick_angle_01_red_cube.gif) |
+| Angle 2: Front-Center (`0°`, `21mm`, PCA Yaw) | `green_box` | [pick_angle_02_green_box.gif](media/pick_angle_02_green_box.gif) |
+| Angle 3: Front-Right Narrow (`+55°`, `25mm`) | `red_cube` | [pick_angle_03_red_cube.gif](media/pick_angle_03_red_cube.gif) |
+| Angle 4: High Oblique Left (`-30°`, `20mm`, PCA Yaw) | `green_box` | [pick_angle_04_green_box.gif](media/pick_angle_04_green_box.gif) |
+| Angle 5: Low Side-Right (`+75°`, `23° elev`, `19mm`) | `red_cube` | [pick_angle_05_red_cube.gif](media/pick_angle_05_red_cube.gif) |
+| Angle 6: Side-Left (`-72°`, `22mm`, `4.7mm` XY err) | `blue_can` | [pick_angle_06_blue_can.gif](media/pick_angle_06_blue_can.gif) |
+
 ---
 
 ## Key Components
@@ -43,6 +60,7 @@ Drop-and-Pick enables a 6-DoF robot arm (**Fairino FR3** + **DH-Robotics AG-145*
 ```text
 zeroshot-picking/
 ├── assets/README.md          # Instructions to build Fairino FR3 + DH AG-145 URDF locally
+├── media/                    # Multi-angle picking showcase GIFs (GitHub-ready < 10 MB)
 ├── perception/               # Kinematics, KeypointNet, SurfaceRenderer, Coupled BA, Open-Vocab
 ├── server/                   # FastAPI inference & pick-planning server (6.17 GB VRAM)
 ├── sim/                      # NVIDIA Isaac Sim 5.1 data collector, multi-angle pick, benchmark
