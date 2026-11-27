@@ -1,0 +1,10 @@
+{
+  "num_views": 5,
+  "kp_noise_px": 2.0,
+  "mean_raw_focal_err_pct": 7.3200126169941395,
+  "mean_refined_focal_err_pct": 5.579484966684846,
+  "mean_cam_pos_err_cm": 12.627878443381624,
+  "mean_cam_rot_err_deg": 3.451017957112744,
+  "mean_raw_obj_err_cm": 32.362179263657275,
+  "mean_aligned_obj_err_cm": 7.929663764003129
+}
